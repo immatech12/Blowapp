@@ -1,0 +1,552 @@
+/* ==========================================================================
+   BLOW — Delivery Dashboard (Modern Glassmorphic UI with Ambient Golden Glow)
+   ========================================================================== */
+
+/* ── Layout & Body ──────────────────────────────────────────────────────── */
+.delivery-body {
+  font-family: var(--font-primary);
+  background: #FFFFFF;
+  background-image: 
+    radial-gradient(ellipse 90% 60% at 50% 120%, rgba(251, 191, 36, 0.16), transparent 70%),
+    radial-gradient(circle at 100% 100%, rgba(254, 243, 199, 0.35), transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  color: var(--text);
+}
+
+/* ── Sidebar (Glass) ────────────────────────────────────────────────────── */
+.delivery-sidebar {
+  width: 250px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-right: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.delivery-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+}
+
+.delivery-brand img {
+  height: 60px;
+  width: auto;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.06));
+}
+
+.delivery-nav {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.delivery-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+}
+
+.delivery-nav-item:hover {
+  background: rgba(251, 191, 36, 0.08);
+  color: var(--text);
+  transform: translateX(3px);
+}
+
+.delivery-nav-item.active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(14, 165, 233, 0.16));
+  color: #0284c7;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px rgba(2, 132, 199, 0.2);
+}
+
+.delivery-nav-item i {
+  width: 20px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.delivery-nav-badge {
+  margin-left: auto;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 50px;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+}
+
+/* User Pill at Bottom */
+.delivery-sidebar-footer {
+  padding: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.rider-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+}
+
+.rider-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+}
+
+.rider-user-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rider-user-role {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.rider-logout {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rider-logout:hover {
+  background: #fef2f2;
+  transform: scale(1.1);
+}
+
+/* ── Main Content Area ──────────────────────────────────────────────────── */
+.delivery-main {
+  flex: 1;
+  margin-left: 250px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar Glass */
+.delivery-topbar {
+  height: 74px;
+  padding: 0 32px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.delivery-topbar h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.delivery-content {
+  padding: 32px;
+  flex: 1;
+}
+
+/* ── Glass Cards Grid (Metrics) ─────────────────────────────────────────── */
+.rider-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.metric-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 22px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(217, 119, 6, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(217, 119, 6, 0.09);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.metric-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.metric-icon.available {
+  background: #fef3c7;
+  color: #d97706;
+  border: 1px solid #fde68a;
+}
+
+.metric-icon.active {
+  background: #e0f2fe;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+}
+
+.metric-icon.completed {
+  background: #d1fae5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.metric-val {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.metric-lbl {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title i {
+  color: #0284c7;
+}
+
+/* ── Delivery Grid & Glass Cards ───────────────────────────────────────── */
+.delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.delivery-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.delivery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(217, 119, 6, 0.08);
+  border-color: #ffffff;
+}
+
+.delivery-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.delivery-order-id {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.delivery-status-tag {
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.tag-ready      { background: #d1fae5; color: #047857; border: 1px solid #a7f3d0; }
+.tag-picked_up  { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+.tag-on_the_way { background: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
+.tag-arrived    { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+.tag-completed  { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+
+.delivery-card-body {
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.info-row i {
+  color: #0284c7;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.info-row.address {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.6), rgba(253, 230, 138, 0.35));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.05);
+}
+
+.delivery-notes {
+  background: rgba(254, 243, 199, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: #b45309;
+  font-size: 0.84rem;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delivery-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-delivery-action {
+  flex: 1;
+  padding: 13px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-pickup { background: #d97706; color: #fff; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2); }
+.btn-pickup:hover { background: #b45309; transform: translateY(-1px); }
+
+.btn-ontheway { background: #0284c7; color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2); }
+.btn-ontheway:hover { background: #0369a1; transform: translateY(-1px); }
+
+.btn-arrived { background: #db2777; color: #fff; box-shadow: 0 4px 12px rgba(219, 39, 119, 0.2); }
+.btn-arrived:hover { background: #be185d; transform: translateY(-1px); }
+
+/* Stepper styles in active deliveries */
+.delivery-stepper {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 22px;
+  padding: 0 10px;
+}
+.delivery-stepper::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: #cbd5e1;
+  z-index: 1;
+}
+.step-item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 70px;
+}
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.step-item span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.step-item.done .step-circle {
+  background: #16a34a;
+}
+.step-item.done span {
+  color: #16a34a;
+}
+.step-item.active .step-circle {
+  background: #0284c7;
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
+}
+.step-item.active span {
+  color: #0284c7;
+}
+
+/* Arrived waiting notice */
+.arrived-notice {
+  width: 100%;
+  padding: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+}
+.toast {
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+.toast-success {
+  background: #fff;
+  color: #16a34a;
+  border: 1px solid #d1fae5;
+}
+.toast-error {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #fee2e2;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .delivery-sidebar {
+    transform: translateX(-100%);
+  }
+  .delivery-sidebar.open {
+    transform: translateX(0);
+  }
+  .delivery-main {
+    margin-left: 0;
+  }
+  .delivery-content {
+    padding: 20px 16px;
+  }
+}

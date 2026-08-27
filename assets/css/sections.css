@@ -1,0 +1,513 @@
+/* ==========================================================================
+   BLOW — Content Sections
+   ========================================================================== */
+section {
+  padding: var(--space-2xl) 0;
+}
+
+/* 03. Trust / Benefits strip ------------------------------------------------*/
+.trust-strip {
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.trust-strip .container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trust-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.trust-item strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.trust-item span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* 04. Food categories --------------------------------------------------------*/
+.categories {
+  background: var(--surface);
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-sm);
+}
+
+.category-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: transparent;
+}
+
+.category-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.category-card strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.category-card span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* 05. Popular / Featured food -------------------------------------------------*/
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.food-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  position: relative;
+}
+
+.food-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.food-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.food-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.food-card:hover .food-card-media img {
+  transform: scale(1.08);
+}
+
+.food-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--accent);
+  color: var(--primary-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+}
+
+.food-card-add {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.food-card-add:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.food-card-body {
+  padding: var(--space-sm) var(--space-sm) 20px;
+}
+
+.food-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.food-card-body h4 {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--text);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.food-rating i {
+  color: var(--accent);
+}
+
+.food-card-body p {
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.food-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.food-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.food-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 06. How it works -------------------------------------------------------------*/
+.how-it-works {
+  background: var(--primary-dark);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.how-it-works .eyebrow {
+  color: var(--accent);
+}
+
+.how-it-works .eyebrow::before {
+  background: var(--accent);
+}
+
+.how-it-works .section-heading {
+  color: #fff;
+}
+
+.how-it-works .section-sub {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  position: relative;
+}
+
+.step-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.step-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.step-card i {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--accent);
+  margin: 18px 0 14px;
+}
+
+.step-card h4 {
+  color: #fff;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.step-card p {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.88rem;
+}
+
+/* 07. Why choose us -----------------------------------------------------------*/
+.why-choose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.why-media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.why-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.why-stat-card {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  background: #fff;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.why-stat-card strong {
+  font-size: 1.5rem;
+  color: var(--primary);
+  display: block;
+}
+
+.why-stat-card span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.why-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.why-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.why-row .why-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+}
+
+.why-row h4 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.why-row p {
+  font-size: 0.88rem;
+}
+
+/* 08. Testimonials --------------------------------------------------------------*/
+.testimonials {
+  background: var(--surface);
+}
+
+.testimonial-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.testimonial-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+}
+
+.testimonial-stars {
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.testimonial-card p {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.testimonial-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.testimonial-person img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-person strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.testimonial-person span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* 09. Final CTA -------------------------------------------------------------------*/
+.final-cta {
+  position: relative;
+  border-radius: var(--radius-lg);
+  margin-inline: var(--space-md);
+  max-width: calc(var(--container-width) - 0px);
+  margin-inline: auto;
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--primary) 0%, var(--primary-dark) 100%);
+  padding: var(--space-2xl) var(--space-xl);
+  text-align: center;
+}
+
+.final-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(249, 181, 27, 0.25), transparent 55%);
+  pointer-events: none;
+}
+
+.final-cta h2 {
+  color: #fff;
+  font-size: var(--fs-h1);
+  max-width: 640px;
+  margin-inline: auto;
+  position: relative;
+}
+
+.final-cta p {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 480px;
+  margin: 18px auto 0;
+  position: relative;
+}
+
+.final-cta .hero-actions {
+  justify-content: center;
+  margin-top: var(--space-lg);
+  position: relative;
+}
+
+/* Responsive ------------------------------------------------------------------------*/
+@media (max-width: 1080px) {
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .testimonial-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .trust-strip .container {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--space-md);
+  }
+  .why-choose {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+  .steps-row {
+    grid-template-columns: 1fr;
+  }
+  .testimonial-track {
+    grid-template-columns: 1fr;
+  }
+  .trust-strip .container {
+    grid-template-columns: 1fr;
+  }
+  .final-cta {
+    padding: var(--space-xl) var(--space-md);
+    margin-inline: var(--space-sm);
+  }
+}
